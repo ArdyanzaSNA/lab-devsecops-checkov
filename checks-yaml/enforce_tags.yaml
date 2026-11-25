@@ -1,0 +1,20 @@
+metadata:
+  id: "CUSTOM_AWS_S3_TAGS"
+  name: "Ensure S3 buckets have required tags"
+  category: "GENERAL_SECURITY"
+
+scope:
+  provider: "aws"
+
+definition:
+  and:
+    - cond_type: "attribute"
+      resource_types:
+        - "aws_s3_bucket"
+      attribute: "tags.owner"
+      operator: "exists"
+    - cond_type: "attribute"
+      resource_types:
+        - "aws_s3_bucket"
+      attribute: "tags.environment"
+      operator: "exists"
