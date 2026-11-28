@@ -142,3 +142,9 @@ resource "aws_instance" "web" {
     http_tokens = "required"
   }
 }
+
+# TEST PR GATE - KONFIGURASI RENTAN
+resource "aws_s3_bucket_acl" "pr_test" {
+  bucket = aws_s3_bucket.data.id
+  acl    = "public-read"
+}
